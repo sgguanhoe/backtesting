@@ -1,4 +1,4 @@
-# AlphaPulse — Mag7, Semis & Smart Money Flow Tracker
+# Equity Ascending — Mag7, Semis & Smart Money Flow
 
 Clean static HTML, CSS, and vanilla JavaScript build—free of Apple PWA meta tags, web manifests, and service worker scripts.
 
