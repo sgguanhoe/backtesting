@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <script>
+      // Suppress Vite dev server HMR WebSocket disconnection errors in AI Studio iframe environment
+      window.addEventListener('unhandledrejection', function(event) {
+        if (event.reason && (
+          (event.reason.message && event.reason.message.includes('WebSocket')) ||
+          (event.reason.stack && event.reason.stack.includes('@vite/client')) ||
+          (event.reason.message && event.reason.message.includes('vite:ws'))
+        )) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      });
+      window.addEventListener('error', function(event) {
+        if (
+          (event.filename && event.filename.includes('@vite/client')) ||
+          (event.message && event.message.includes('WebSocket'))
+        ) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      });
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>AlphaPulse - Mag7, Semis & Smart Money Flow Tracker</title>
+    <meta name="description" content="Mobile-first institutional tracker for Mag7, KOSPI & Global Semiconductors (NVDA, SK Hynix, TSM, Samsung), Pelosi & Congressional disclosures, 13F Hedge Fund moves, unusual options flow, and market breadth sentiment analysis." />
+    <meta property="og:title" content="AlphaPulse - Mag7, Semis & Smart Money Flow Tracker" />
+    <meta property="og:description" content="Mobile-first institutional tracker for Mag7, KOSPI & Global Semiconductors (NVDA, SK Hynix, TSM, Samsung), Pelosi & Congressional disclosures, 13F Hedge Fund moves, unusual options flow, and market breadth sentiment analysis." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#090d16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AlphaPulse" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#090d16] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,11 +1,25 @@
-<div align="center">
+# AlphaPulse - Mag7, Semis & Smart Money Flow Tracker
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Static React + Vite + Tailwind CSS + PWA web application ready for automated publishing via GitHub Pages.
 
-  <h1>Built with AI Studio</h2>
+## Local Development
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Production Build
 
-</div>
+```bash
+npm run lint
+npm run build
+```
+
+## Direct GitHub Sync & Pages Deployment
+
+This project is pre-configured with `.github/workflows/deploy.yml` to automatically typecheck, build, and publish to GitHub Pages on pushes to `main` or `master` (or manually via **Actions**).
+
+1. In Google AI Studio, open **Settings (⚙️) → GitHub** and connect your GitHub account to link or create a repository (choose **Force push** on initial sync if connecting to an existing starter repo).
+2. On GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+3. For any future updates in AI Studio, push directly from **⚙️ → GitHub**—no manual zip downloads or uploads needed.
