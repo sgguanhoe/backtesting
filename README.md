@@ -1,25 +1,17 @@
-# AlphaPulse - Mag7, Semis & Smart Money Flow Tracker
+# AlphaPulse — Mag7, Semis & Smart Money Flow Tracker
 
-Static React + Vite + Tailwind CSS + PWA web application ready for automated publishing via GitHub Pages.
+Clean static HTML, CSS, and vanilla JavaScript build—free of Apple PWA meta tags, web manifests, and service worker scripts.
 
-## Local Development
+## Files
 
-```bash
-npm install
-npm run dev
-```
+- `index.html` — Semantic HTML5 entry page
+- `styles.css` — Responsive layout, light/dark themes, and tabular numeric typography
+- `app.js` — Interactive Mag7 & Semis watchlist, Smart Money flow ledger, Sector Rotation SVG charts, and Flow Alerts engine
 
-## Production Build
+## GitHub Pages Deployment
 
-```bash
-npm run lint
-npm run build
-```
+This repository is structured for **Deploy from `main` branch** (`/ (root)`):
 
-## Direct GitHub Sync & Pages Deployment
-
-This project is pre-configured with `.github/workflows/deploy.yml` to automatically typecheck, build, and publish to GitHub Pages on pushes to `main` or `master` (or manually via **Actions**).
-
-1. In Google AI Studio, open **Settings (⚙️) → GitHub** and connect your GitHub account to link or create a repository (choose **Force push** on initial sync if connecting to an existing starter repo).
-2. On GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. For any future updates in AI Studio, push directly from **⚙️ → GitHub**—no manual zip downloads or uploads needed.
+1. Push `index.html`, `styles.css`, and `app.js` to the root of `main`.
+2. In **Settings → Pages**, set **Source** to **Deploy from a branch** and select **`main`** / **`/ (root)`**.
+3. Every commit to `main` auto-publishes immediately.

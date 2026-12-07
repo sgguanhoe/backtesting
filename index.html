@@ -1,49 +1,226 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="dark">
   <head>
-    <script>
-      // Suppress Vite dev server HMR WebSocket disconnection errors in AI Studio iframe environment
-      window.addEventListener('unhandledrejection', function(event) {
-        if (event.reason && (
-          (event.reason.message && event.reason.message.includes('WebSocket')) ||
-          (event.reason.stack && event.reason.stack.includes('@vite/client')) ||
-          (event.reason.message && event.reason.message.includes('vite:ws'))
-        )) {
-          event.preventDefault();
-          event.stopImmediatePropagation();
-        }
-      });
-      window.addEventListener('error', function(event) {
-        if (
-          (event.filename && event.filename.includes('@vite/client')) ||
-          (event.message && event.message.includes('WebSocket'))
-        ) {
-          event.preventDefault();
-          event.stopImmediatePropagation();
-        }
-      });
-    </script>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>AlphaPulse - Mag7, Semis & Smart Money Flow Tracker</title>
-    <meta name="description" content="Mobile-first institutional tracker for Mag7, KOSPI & Global Semiconductors (NVDA, SK Hynix, TSM, Samsung), Pelosi & Congressional disclosures, 13F Hedge Fund moves, unusual options flow, and market breadth sentiment analysis." />
-    <meta property="og:title" content="AlphaPulse - Mag7, Semis & Smart Money Flow Tracker" />
-    <meta property="og:description" content="Mobile-first institutional tracker for Mag7, KOSPI & Global Semiconductors (NVDA, SK Hynix, TSM, Samsung), Pelosi & Congressional disclosures, 13F Hedge Fund moves, unusual options flow, and market breadth sentiment analysis." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#090d16" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="AlphaPulse" />
-    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AlphaPulse — Mag7, Semis &amp; Smart Money Flow Tracker</title>
+    <meta name="description" content="Mag7, Semiconductor watchlist, Smart Money dark pool & options sweep tracker, sector rotation, and market flow alerts in clean static HTML." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
-  <body class="bg-[#090d16] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <header class="topbar">
+      <a href="#top" class="brand">AlphaPulse</a>
+      <nav class="topnav" aria-label="Primary sections">
+        <a href="#watchlist">Watchlist</a>
+        <a href="#flow">Smart Money</a>
+        <a href="#rotation">Sector Rotation</a>
+        <a href="#alerts">Alerts &amp; Briefings</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="btn btn-secondary" type="button">
+          Light Mode
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <section class="hero-strip">
+        <div class="hero-copy">
+          <p class="kicker">Pure Static HTML Build · Mag7 &amp; Semiconductor Institutional Flow</p>
+          <h1>Mag7, Semis &amp; Smart Money Flow Tracker</h1>
+          <p class="subtitle">Track institutional dark pool prints, unusual options sweeps, and relative sector accumulation across Magnificent 7 leaders and core semiconductor equities.</p>
+        </div>
+        <div class="hero-controls">
+          <button id="feed-toggle" class="btn btn-primary" type="button">Pause Live Feed</button>
+          <button id="export-csv" class="btn btn-secondary" type="button">Export CSV</button>
+        </div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Session Flow Summary">
+        <article class="kpi-card">
+          <span class="kpi-label">Mag7 Net Institutional Flow</span>
+          <strong class="kpi-value mono positive" id="kpi-mag7-flow">+$1.84B</strong>
+          <span class="kpi-meta">5 of 7 tickers net accumulation</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Semis Net Institutional Flow</span>
+          <strong class="kpi-value mono positive" id="kpi-semis-flow">+$1.29B</strong>
+          <span class="kpi-meta">SOX relative strength +1.42% vs SPY</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Options Sweep Call / Put</span>
+          <strong class="kpi-value mono" id="kpi-call-put">2.14x</strong>
+          <span class="kpi-meta">$618M call sweeps · $289M put sweeps</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Dark Pool Block Share</span>
+          <strong class="kpi-value mono" id="kpi-darkpool">44.8%</strong>
+          <span class="kpi-meta">Elevated institutional prints in NVDA, AVGO</span>
+        </article>
+      </section>
+
+      <section id="watchlist" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Mag7 &amp; Semiconductor Watchlist</h2>
+            <p class="panel-sub">Click any row to inspect VWAP, dark pool share, and net options delta.</p>
+          </div>
+          <div class="toolbar">
+            <div class="segmented" role="tablist" aria-label="Sector filter">
+              <button class="seg-btn active" data-sector="all" type="button">All (15)</button>
+              <button class="seg-btn" data-sector="mag7" type="button">Mag7 (7)</button>
+              <button class="seg-btn" data-sector="semis" type="button">Semis (8)</button>
+            </div>
+            <input id="watchlist-search" class="input" type="search" placeholder="Filter ticker or company..." aria-label="Filter watchlist" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><button class="sort-btn" data-sort="ticker" type="button">Ticker</button></th>
+                <th>Company</th>
+                <th>Group</th>
+                <th class="num"><button class="sort-btn" data-sort="price" type="button">Last Price</button></th>
+                <th class="num"><button class="sort-btn" data-sort="changePct" type="button">Day %</button></th>
+                <th class="num"><button class="sort-btn" data-sort="relVol" type="button">Rel Vol</button></th>
+                <th class="num"><button class="sort-btn" data-sort="netFlowM" type="button">Smart Flow</button></th>
+                <th>Bias</th>
+                <th class="num">7D Trend</th>
+              </tr>
+            </thead>
+            <tbody id="watchlist-body"></tbody>
+          </table>
+        </div>
+
+        <div id="ticker-detail" class="detail-drawer hidden" aria-live="polite"></div>
+      </section>
+
+      <section id="flow" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Smart Money Flow, Dark Pool &amp; Options Sweeps</h2>
+            <p class="panel-sub">Real-time institutional prints filtered by instrument type, directional bias, and notional size.</p>
+          </div>
+          <div class="toolbar">
+            <div class="segmented" role="tablist" aria-label="Flow instrument filter">
+              <button class="flow-type-btn active" data-flow-type="all" type="button">All Flow</button>
+              <button class="flow-type-btn" data-flow-type="sweep" type="button">Options Sweeps</button>
+              <button class="flow-type-btn" data-flow-type="darkpool" type="button">Dark Pool</button>
+            </div>
+            <select id="flow-sentiment" class="select" aria-label="Sentiment filter">
+              <option value="all">All Sentiment</option>
+              <option value="Bullish">Bullish Only</option>
+              <option value="Bearish">Bearish Only</option>
+              <option value="Neutral">Neutral Only</option>
+            </select>
+            <select id="flow-min-size" class="select" aria-label="Minimum notional">
+              <option value="0">All Sizes</option>
+              <option value="1000000">$1.0M+ Notional</option>
+              <option value="3000000">$3.0M+ Notional</option>
+              <option value="5000000">$5.0M+ Notional</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Ticker</th>
+                <th>Type</th>
+                <th>Contract / Venue</th>
+                <th class="num">Notional</th>
+                <th>Signal</th>
+                <th>Institutional Note</th>
+              </tr>
+            </thead>
+            <tbody id="flow-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="rotation" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Sector Rotation &amp; Institutional Accumulation</h2>
+            <p class="panel-sub">Cumulative net institutional dollar flow and relative performance versus SPY benchmark.</p>
+          </div>
+          <div class="toolbar">
+            <div class="segmented" role="tablist" aria-label="Timeframe">
+              <button class="tf-btn active" data-tf="1D" type="button">1D</button>
+              <button class="tf-btn" data-tf="1W" type="button">1W</button>
+              <button class="tf-btn" data-tf="1M" type="button">1M</button>
+              <button class="tf-btn" data-tf="1Q" type="button">1Q</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rotation-grid">
+          <div class="chart-box">
+            <div class="chart-legend" id="rotation-legend"></div>
+            <div id="rotation-chart" class="svg-host"></div>
+          </div>
+          <div class="rotation-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Cohort</th>
+                  <th class="num">Return</th>
+                  <th class="num">Net Flow</th>
+                  <th>Regime</th>
+                </tr>
+              </thead>
+              <tbody id="rotation-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="alerts" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Market Flow Alerts &amp; Session Briefings</h2>
+            <p class="panel-sub">Configure institutional size rules and review synthesized rotation briefings.</p>
+          </div>
+        </div>
+
+        <div class="alerts-grid">
+          <div class="alerts-col">
+            <h3>Active Alert Rules</h3>
+            <form id="alert-form" class="alert-form">
+              <input id="alert-ticker" class="input" type="text" placeholder="Ticker (e.g. NVDA or ALL)" maxlength="8" required />
+              <select id="alert-kind" class="select">
+                <option value="Options Sweep">Options Sweep</option>
+                <option value="Dark Pool Block">Dark Pool Block</option>
+              </select>
+              <input id="alert-threshold" class="input mono" type="number" min="0.5" step="0.5" value="2.5" aria-label="Threshold in millions" />
+              <button class="btn btn-primary" type="submit">Add Rule ($M+)</button>
+            </form>
+            <ul id="alert-rules-list" class="rules-list"></ul>
+          </div>
+
+          <div class="alerts-col">
+            <h3>Session Flow Briefings</h3>
+            <div id="briefings-list" class="briefings-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>AlphaPulse Static Build</span>
+      <span aria-hidden="true">·</span>
+      <span>Mag7 &amp; Semis Institutional Flow Monitor</span>
+      <span aria-hidden="true">·</span>
+      <span id="last-updated" class="mono">Updated just now</span>
+    </footer>
+
+    <script src="app.js" defer></script>
   </body>
 </html>
